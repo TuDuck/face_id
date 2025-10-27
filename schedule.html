@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý lịch học</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Font & Icons -->
+    <link href="css/font-face.css" rel="stylesheet">
+    <link href="vendor/font-awesome-4.7/css/font-awesome.min.css" rel="stylesheet">
+    <link href="vendor/font-awesome-5/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="vendor/mdi-font/css/material-design-iconic-font.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + Vendor CSS -->
+    <link href="vendor/bootstrap-4.1/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/animsition/animsition.min.css" rel="stylesheet">
+    <link href="vendor/select2/select2.min.css" rel="stylesheet">
+    <link href="vendor/perfect-scrollbar/perfect-scrollbar.css" rel="stylesheet">
+    <link href="css/theme.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" media="all" >
+</head>
+<body class="animsition">
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <aside class="menu-sidebar d-none d-lg-block">
+            <div class="logo"><a href="#"><img src="images/icon/logo.png" alt="Cool Admin"></a></div>
+            <div class="menu-sidebar__content js-scrollbar1">
+                <nav class="navbar-sidebar">
+                    <ul class="list-unstyled navbar__list">
+                        <li><a href="index.html"><i class="fas fa-home"></i>Trang chủ</a></li>
+                        <li><a href="schedule.html"><i class="fas fa-book"></i>Quản lý lịch học</a></li>
+                        <li><a href="attendance.html"><i class="fas fa-graduation-cap"></i>Quản lý điểm danh</a></li>
+                        <li class="has-sub">
+                            <a class="js-arrow" href="#"><i class="fas fa-cog"></i>Chức năng</a>
+                            <ul class="list-unstyled navbar__sub-list js-sub-list">
+                                <li><a href="login.html">Đổi tài khoản</a></li>
+                                <li><a href="register.html">Đăng ký</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+       <!-- PAGE CONTAINER -->
+       <div class="page-container">
+        <!-- Header -->
+        <header class="header-desktop">
+            <div class="section__content section__content--p30">
+                <div class="container-fluid d-flex justify-content-between align-items-center">
+                    <h1>Quản lý Lịch Học</h1>
+                    <div class="account-wrap">
+                        <div class="account-item clearfix js-item-menu">
+                            <div class="image"><img src="images/icon/avatar-01.jpg" alt="Admin"></div>
+                            <div class="content"><a class="js-acc-btn" href="#">USER</a></div>
+                            <div class="account-dropdown js-dropdown">
+                                <div class="account-dropdown__footer"><a href="login.html"><i class="zmdi zmdi-power"></i>Đăng xuất</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+            <!-- MAIN CONTENT-->
+            <div class="main-content">
+                <div class="section__content section__content--p30">
+                    <div class="container-fluid">
+
+                            <!-- thanh công cụ -->
+                            <div class="table-data__tool">
+                                <div class="table-data__tool-right">
+                                    <button onclick="showSchAddForm()" class="au-btn au-btn-icon au-btn--green au-btn--small">
+                                        <i class="zmdi zmdi-plus"></i>Thêm Lịch
+                                    </button>
+                                </div>
+                            </div>
+                            
+                                <div id="addScheduleForm" class="offcanvas-form">
+                                    <div class="form-container">
+                                        <h4>📝  Thêm lịch học</h4>
+                                        <label for="scheduleId">ID:</label>
+                                        <input type="text" id="scheduleId" disabled class="form-control mb-2" placeholder="Tự động sinh">                                
+                                        <label for="courseId">Mã môn:</label>
+                                        <input type="text" id="courseId" class="form-control mb-2" placeholder="VD: MMT">
+                                        <label for="courseName">Tên môn:</label>
+                                        <input type="text" id="courseName" class="form-control mb-2" placeholder="VD: Mạng Máy Tính">
+                                        <label for="classId">Mã Lớp:</label>
+                                        <input type="text" id="classId" class="form-control mb-3" placeholder="VD: 72DCTM22">
+                                        <label for="lessonDate">Ngày Học:</label>
+                                        <input type="date" id="lessonDate" class="form-control mb-3">
+                                        <label for="startTime">Giờ bắt đầu:</label>
+                                        <input type="text" id="startTime" class="form-control mb-3">
+                                        <label for="endTime">Giờ kết thúc:</label>
+                                        <input type="text" id="endTime" class="form-control mb-3">
+                                        
+                                        <button class="btn btn-success" id="saveBtn" onclick="saveSchedule()">Lưu</button>
+                                        <button class="btn btn-light mt-2" onclick="closeSchAddForm()">Hủy</button>
+                                    </div>
+                                </div>
+                                    <div id="updateScheduleForm" class="offcanvas-form">
+                                        <div class="form-container">
+                                            <h4>✏️ Sửa lịch</h4>
+                                    
+                                            <label for="scheduleId">ID:</label>
+                                            <input type="text" id="upscheduleId" disabled class="form-control mb-2" placeholder="Tự động sinh">                                
+                                            <label for="courseId">Mã môn:</label>
+                                            <input type="text" id="upcourseId" class="form-control mb-2" placeholder="VD: MMT">
+                                            <label for="courseName">Tên môn:</label>
+                                            <input type="text" id="upcourseName" class="form-control mb-2" placeholder="VD: Mạng Máy Tính">
+                                            <label for="classId">Mã Lớp:</label>
+                                            <input type="text" id="upclassId" class="form-control mb-3" placeholder="VD: 72DCTM22">
+                                            <label for="lessonDate">Ngày Học:</label>
+                                            <input type="date" id="uplessonDate" class="form-control mb-3">
+                                            <label for="startTime">Giờ bắt đầu:</label>
+                                            <input type="text" id="upstartTime" class="form-control mb-3">
+                                            <label for="endTime">Giờ kết thúc:</label>
+                                            <input type="text" id="upendTime" class="form-control mb-3">
+    
+                                            <button class="btn btn-success" id="updateBtn" onclick="saveSchedule()">Lưu</button>
+                                            <button class="btn btn-light mt-2" onclick="closeSchAddForm()">Hủy</button>
+                                        </div>
+                                    </div>
+                                <!-- Table -->
+                        <div class="table-responsive table-responsive-data2">
+                            <table class="table table-data2">
+                                <thead>
+                                    <tr>
+                                        <th><label class="au-checkbox"><input type="checkbox"><span class="au-checkmark"></span></label></th>
+                                        <th>Mã</th>
+                                        <th>Mã Môn</th>
+                                        <th>Tên môn</th>
+                                        <th>Mã Lớp</th>
+                                        <th>Ngày</th>
+                                        <th>Giờ bắt đầu</th>
+                                        <th>Giờ kết thúc</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="data-table-schedule"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- END MAIN -->
+        </div> <!-- END PAGE CONTAINER -->
+    </div> <!-- END WRAPPER -->
+
+    <!-- Scripts -->
+    <script src="vendor/jquery-3.2.1.min.js"></script>
+    <script src="vendor/bootstrap-4.1/bootstrap.min.js"></script>
+    <script src="vendor/animsition/animsition.min.js"></script>
+    <script src="vendor/select2/select2.min.js"></script>
+    <script src="vendor/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="js/main.js"></script>
+    <script src="js/customFun.js"></script>
+    <script src="js/crud.js"></script>
+    <script src="js/scheduleConfig.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        flatpickr("#startTime, #endTime", {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "H:i:S",
+            time_24hr: true
+        });
+    </script>
+    
+    
+</body>
+</html>

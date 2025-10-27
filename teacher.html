@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý giáo viên</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Font & Icons -->
+    <link href="css/font-face.css" rel="stylesheet">
+    <link href="vendor/font-awesome-4.7/css/font-awesome.min.css" rel="stylesheet">
+    <link href="vendor/font-awesome-5/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="vendor/mdi-font/css/material-design-iconic-font.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + Vendor CSS -->
+    <link href="vendor/bootstrap-4.1/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/animsition/animsition.min.css" rel="stylesheet">
+    <link href="vendor/select2/select2.min.css" rel="stylesheet">
+    <link href="vendor/perfect-scrollbar/perfect-scrollbar.css" rel="stylesheet">
+    <link href="css/theme.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" media="all" >
+</head>
+<body class="animsition">
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <aside class="menu-sidebar d-none d-lg-block">
+            <div class="logo"><a href="#"><img src="images/icon/logo.png" alt="Cool Admin"></a></div>
+            <div class="menu-sidebar__content js-scrollbar1">
+                <nav class="navbar-sidebar">
+                    <ul class="list-unstyled navbar__list">
+                        <li><a href="index.html"><i class="fas fa-home"></i>Trang chủ</a></li>
+                        <li><a href="class.html"><i class="fas fa-book"></i>Quản lý lớp</a></li>
+                        <li ><a href="course.html"><i class="fas fa-book"></i>Quản lý Môn</a></li>
+                        <li><a href="student.html"><i class="fas fa-graduation-cap"></i>Quản lý sinh viên</a></li>
+                        <li class="active"><a href="teacher.html"><i class="fas fa-user"></i>Quản lý giáo viên</a></li>
+                        <li class="has-sub">
+                            <a class="js-arrow" href="#"><i class="fas fa-cog"></i>Chức năng</a>
+                            <ul class="list-unstyled navbar__sub-list js-sub-list">
+                                <li><a href="login.html">Đổi tài khoản</a></li>
+                                <li><a href="register.html">Đăng ký</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- PAGE CONTAINER -->
+        <div class="page-container">
+            <!-- Header -->
+            <header class="header-desktop">
+                <div class="section__content section__content--p30">
+                    <div class="container-fluid d-flex justify-content-between align-items-center">
+                        <h1>Quản lý giáo viên</h1>
+                        <div class="account-wrap">
+                            <div class="account-item clearfix js-item-menu">
+                                <div class="image"><img src="images/icon/avatar-01.jpg" alt="Admin"></div>
+                                <div class="content"><a class="js-acc-btn" href="#">ADMIN</a></div>
+                                <div class="account-dropdown js-dropdown">
+                                    <div class="account-dropdown__footer"><a href="login.html"><i class="zmdi zmdi-power"></i>Đăng xuất</a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main -->
+            <div class="main-content">
+                <div class="section__content section__content--p30">
+                    <div class="container-fluid">
+
+                        <!-- Button Thêm -->
+                        <div class="table-data__tool">
+                            <div class="table-data__tool-right">
+                                <button onclick="showTeaAddForm()" class="au-btn au-btn-icon au-btn--green au-btn--small">
+                                    <i class="zmdi zmdi-plus"></i>Thêm giáo viên
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Form Thêm -->
+                        <div id="addTeacherForm" class="offcanvas-form">
+                            <div class="form-container">
+                                <h4>📝 Thêm giáo viên</h4>
+                                <label>ID:</label>
+                                <input type="text" id="teacherId" class="form-control mb-2" placeholder="VD: GV001">
+                                <label>Họ tên:</label>
+                                <input type="text" id="fullName" class="form-control mb-2" placeholder="VD: Nguyễn Văn A">
+                                <label>Mật khẩu:</label>
+                                <input type="text" id="password" class="form-control mb-3" placeholder="VD: GV123456">
+                                <button class="btn btn-success" id="saveBtn" onclick="saveTeacher()">Lưu</button>
+                                <button class="btn btn-light mt-2" onclick="closeTeaAddForm()">Hủy</button>
+                            </div>
+                        </div>
+                        <div id="updateTeacherForm" class="offcanvas-form">
+                            <div class="form-container">
+                                <h4>✏️ Cập nhật giáo viên</h4>
+                        
+                                <label for="teacherId">ID:</label>
+                                <input type="text" id="upteacherId" class="form-control mb-2">
+                        
+                                <label for="fullName">Họ tên:</label>
+                                <input type="text" id="upfullName" class="form-control mb-2" placeholder="VD: Nguyễn Văn A">
+                        
+                                <label for="password">Mật khẩu:</label>
+                                <input type="text" id="uppassword" class="form-control mb-3" placeholder="VD: ABC123">
+                                <small class="text-muted">Nhập mật khẩu sẽ tự động chuyển sang dạng mã hóa</small>
+                        
+                                <button class="btn btn-success" id="updateBtn" onclick="saveTeacher()">Lưu</button>
+                                <button class="btn btn-light mt-2" onclick="closeTeaUpdateForm()">Hủy</button>
+                            </div>
+                        </div>
+                        <!-- Table -->
+                        <div class="table-responsive table-responsive-data2">
+                            <table class="table table-data2">
+                                <thead>
+                                    <tr>
+                                        <th><label class="au-checkbox"><input type="checkbox"><span class="au-checkmark"></span></label></th>
+                                        <th>Mã giáo viên</th>
+                                        <th>Họ tên</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="data-table-teacher"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- END MAIN -->
+        </div> <!-- END PAGE CONTAINER -->
+    </div> <!-- END WRAPPER -->
+
+    <!-- Scripts -->
+    <script src="vendor/jquery-3.2.1.min.js"></script>
+    <script src="vendor/bootstrap-4.1/bootstrap.min.js"></script>
+    <script src="vendor/animsition/animsition.min.js"></script>
+    <script src="vendor/select2/select2.min.js"></script>
+    <script src="vendor/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/customFun.js"></script>
+    <script src="js/crud.js"></script>
+    <script src="js/teacherConfig.js"></script>
+</body>
+</html>

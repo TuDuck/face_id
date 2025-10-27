@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý học sinh</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Font & Icons -->
+    <link href="css/font-face.css" rel="stylesheet">
+    <link href="vendor/font-awesome-4.7/css/font-awesome.min.css" rel="stylesheet">
+    <link href="vendor/font-awesome-5/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="vendor/mdi-font/css/material-design-iconic-font.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + Vendor CSS -->
+    <link href="vendor/bootstrap-4.1/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/animsition/animsition.min.css" rel="stylesheet">
+    <link href="vendor/select2/select2.min.css" rel="stylesheet">
+    <link href="vendor/perfect-scrollbar/perfect-scrollbar.css" rel="stylesheet">
+    <link href="css/theme.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" media="all" >
+</head>
+<body class="animsition">
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <aside class="menu-sidebar d-none d-lg-block">
+            <div class="logo"><a href="#"><img src="images/icon/logo.png" alt="Cool Admin"></a></div>
+            <div class="menu-sidebar__content js-scrollbar1">
+                <nav class="navbar-sidebar">
+                    <ul class="list-unstyled navbar__list">
+                        <li><a href="index.html"><i class="fas fa-home"></i>Trang chủ</a></li>
+                        <li><a href="class.html"><i class="fas fa-book"></i>Quản lý lớp</a></li>
+                        <li ><a href="course.html"><i class="fas fa-book"></i>Quản lý Môn</a></li>
+                        <li><a href="student.html"><i class="fas fa-graduation-cap"></i>Quản lý sinh viên</a></li>
+                        <li class="active"><a href="teacher.html"><i class="fas fa-user"></i>Quản lý giáo viên</a></li>
+                        <li class="has-sub">
+                            <a class="js-arrow" href="#"><i class="fas fa-cog"></i>Chức năng</a>
+                            <ul class="list-unstyled navbar__sub-list js-sub-list">
+                                <li><a href="login.html">Đổi tài khoản</a></li>
+                                <li><a href="register.html">Đăng ký</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+       <!-- PAGE CONTAINER -->
+       <div class="page-container">
+        <!-- Header -->
+        <header class="header-desktop">
+            <div class="section__content section__content--p30">
+                <div class="container-fluid d-flex justify-content-between align-items-center">
+                    <h1>Quản lý Sinh viên</h1>
+                    <div class="account-wrap">
+                        <div class="account-item clearfix js-item-menu">
+                            <div class="image"><img src="images/icon/avatar-01.jpg" alt="Admin"></div>
+                            <div class="content"><a class="js-acc-btn" href="#">ADMIN</a></div>
+                            <div class="account-dropdown js-dropdown">
+                                <div class="account-dropdown__footer"><a href="login.html"><i class="zmdi zmdi-power"></i>Đăng xuất</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+            <!-- MAIN CONTENT-->
+            <div class="main-content">
+                <div class="section__content section__content--p30">
+                    <div class="container-fluid">
+
+                            <!-- thanh công cụ -->
+                            <div class="table-data__tool">
+                                <div class="table-data__tool-right">
+                                    <button onclick="showStuAddForm()" class="au-btn au-btn-icon au-btn--green au-btn--small">
+                                        <i class="zmdi zmdi-plus"></i>Thêm sinh viên
+                                    </button>
+                                </div>
+                            </div>
+                            
+                                <div id="addStudentForm" class="offcanvas-form">
+                                    <div class="form-container">
+                                        <h4>📝  Thêm sinh viên</h4>
+                                        <label for="studentId">ID:</label>
+                                        <input type="text" id="studentId" class="form-control mb-2" placeholder="VD: SV001">                                
+                                        <label for="fullName">Họ tên:</label>
+                                        <input type="text" id="fullName" class="form-control mb-2" placeholder="VD: Nguyễn Văn A">
+                                        <label for="classId">Lớp:</label>
+                                        <input type="text" id="classId" class="form-control mb-3" placeholder="VD: 72DCTM22">
+                                        <label for="studentImage">Ảnh sinh viên:</label>
+                                        <input type="file" id="imageBase64" accept="image/*" class="form-control mb-3">
+                                        <small class="text-muted">Chỉ nhận ảnh định dạng JPG, PNG, JPEG</small>
+                                        <button class="btn btn-success" id="saveBtn" onclick="saveStudent()">Lưu</button>
+                                        <button class="btn btn-light mt-2" onclick="closeStuAddForm()">Hủy</button>
+                                    </div>
+                                </div>
+                                    <div id="updateStudentForm" class="offcanvas-form">
+                                        <div class="form-container">
+                                            <h4>✏️ Cập nhật sinh viên</h4>
+                                    
+                                            <label for="studentId">ID:</label>
+                                            <input type="text" id="upstudentId" class="form-control mb-2">
+                                    
+                                            <label for="fullName">Họ tên:</label>
+                                            <input type="text" id="upfullName" class="form-control mb-2" placeholder="VD: Nguyễn Văn A">
+                                    
+                                            <label for="classId">Lớp:</label>
+                                            <input type="text" id="upclassId" class="form-control mb-3" placeholder="VD: 72DCTM22">
+                                    
+                                            <label for="studentImage">Ảnh sinh viên:</label>
+                                            <input type="file" id="upimageBase64" accept="image/*" class="form-control mb-3">
+                                            <small class="text-muted">Chỉ nhận ảnh định dạng JPG, PNG, JPEG</small>
+    
+                                            <button class="btn btn-success" id="updateBtn" onclick="saveStudent()">Lưu</button>
+                                            <button class="btn btn-light mt-2" onclick="closeStuUpdateForm()">Hủy</button>
+                                        </div>
+                                    </div>
+                                <!-- Table -->
+                        <div class="table-responsive table-responsive-data2">
+                            <table class="table table-data2">
+                                <thead>
+                                    <tr>
+                                        <th><label class="au-checkbox"><input type="checkbox"><span class="au-checkmark"></span></label></th>
+                                        <th>Mã sinh viên</th>
+                                        <th>Họ tên</th>
+                                        <th>Lớp</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="data-table-student"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- END MAIN -->
+        </div> <!-- END PAGE CONTAINER -->
+    </div> <!-- END WRAPPER -->
+
+    <!-- Scripts -->
+    <script src="vendor/jquery-3.2.1.min.js"></script>
+    <script src="vendor/bootstrap-4.1/bootstrap.min.js"></script>
+    <script src="vendor/animsition/animsition.min.js"></script>
+    <script src="vendor/select2/select2.min.js"></script>
+    <script src="vendor/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/customFun.js"></script>
+    <script src="js/crud.js"></script>
+    <script src="js/studentConfig.js"></script>
+</body>
+</html>
